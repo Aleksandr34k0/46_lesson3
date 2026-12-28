@@ -70,7 +70,6 @@ public class RegistryFormTests2 extends TestBase{
         $("#userEmail").shouldHave(cssValue("border-bottom-color","rgba(220, 53, 69, 1)"));
     }
 
-
     @Test
         //Проверка заполнения обязательного поля lastName
     void unsuccessfulLastNameTests (){
@@ -88,7 +87,6 @@ public class RegistryFormTests2 extends TestBase{
         $("#submit").click(ClickOptions.usingJavaScript());
         $("#lastName").shouldHave(cssValue("border-bottom-color","rgba(220, 53, 69, 1)"));
     }
-
 
     @Test
         //Проверка "State and City", не заполняется State если не выбран город
@@ -110,6 +108,6 @@ public class RegistryFormTests2 extends TestBase{
         $("#submit").click(ClickOptions.usingJavaScript());
 
         $("[class=modal-header]").shouldHave(text("Thanks for submitting the form"));
-                $("[class=modal-body]").shouldHave(text("NCR"));
+                $("[class=modal-body]").shouldNotHave(text("NCR"));
          }
 }

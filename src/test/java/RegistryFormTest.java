@@ -1,13 +1,8 @@
-import com.codeborne.selenide.SelenideElement;
-import com.codeborne.selenide.commands.Press;
 import org.junit.jupiter.api.Test;
-
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.open;
-
-
 
 public class RegistryFormTest extends TestBase{
 
@@ -52,7 +47,5 @@ public class RegistryFormTest extends TestBase{
 
 $("#closeLargeModal").click();
        $("Body").pressEscape();
-
     }
-
 }

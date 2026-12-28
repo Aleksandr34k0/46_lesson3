@@ -8,6 +8,7 @@ import static com.codeborne.selenide.Selenide.open;
 public class TextBoxTest extends TestBase{
 
     @Test
+    //Проверка заполнения всех полей простой формы
     void successfullTextBoxTest() {
         open("https://demoqa.com/text-box");
         $("#userName").setValue("Aleksandr Melnikov");
@@ -22,22 +23,21 @@ public class TextBoxTest extends TestBase{
     }
 
     @Test
+        //Проверка заполнения минимум полей простой формы
     void successfullMinimumTest() {
         open("https://demoqa.com/text-box");
         $("#userName").setValue("Aleksandr");
         $("#submit").click();
         $("[id=name]").shouldHave(text("Aleksandr"));
-
     }
 
     @Test
+        //негативный тест, заполнение Email
     void negativeTest() {
         open("https://demoqa.com/text-box");
         $("#userName").setValue("Aleksandr");
         $("#userEmail").setValue("Melnikov@mail");
         $("#submit").click();
-
         $("#userEmail").shouldHave(cssValue("border-bottom-color","rgba(255, 0, 0, 1)"));
-
     }
 }
