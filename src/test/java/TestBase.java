@@ -5,8 +5,6 @@ import org.junit.jupiter.api.BeforeAll;
 import static com.codeborne.selenide.Selenide.closeWebDriver;
 
 public class TestBase {
-
-
     @BeforeAll
     public static void beforeAll() {
         Configuration.holdBrowserOpen = true;
@@ -17,7 +15,4 @@ Configuration.browserSize = "1920x1080";
     public void afterEach(){
         closeWebDriver();
     }
-
-
-
 }
