@@ -9,6 +9,7 @@ import static com.codeborne.selenide.Selenide.open;
 public class RegistryFormTests2 extends TestBase{
 
     @Test
+    //Тест на заполнение обязательных полей
     void registryFormRequiredFieldsOnlyTest() {
         open("https://demoqa.com/automation-practice-form");
         $("#firstName").setValue("Aleksandr");
@@ -69,6 +70,26 @@ public class RegistryFormTests2 extends TestBase{
         $("#userEmail").shouldHave(cssValue("border-bottom-color","rgba(220, 53, 69, 1)"));
     }
 
+
+    @Test
+        //Проверка заполнения обязательного поля lastName
+    void unsuccessfulLastNameTests (){
+        open("https://demoqa.com/automation-practice-form");
+        $("#firstName").setValue("Aleksandr");
+        $("#gender-radio-1").click();
+        $("#userEmail").setValue("Melnikov@mail.ru");
+        $("#userNumber").setValue("9607103039");
+        $("#dateOfBirthInput").click();
+        $(".react-datepicker__year-select").click();
+        $(byText("1990")).click();
+        $(".react-datepicker__month-select").click();
+        $(byText("June")).click();
+        $(".react-datepicker__day--021").click();
+        $("#submit").click(ClickOptions.usingJavaScript());
+        $("#lastName").shouldHave(cssValue("border-bottom-color","rgba(220, 53, 69, 1)"));
+    }
+
+
     @Test
         //Проверка "State and City", не заполняется State если не выбран город
     void unsuccessfulStateTests (){
@@ -76,7 +97,7 @@ public class RegistryFormTests2 extends TestBase{
         $("#firstName").setValue("Aleksandr");
         $("#lastName").setValue("Melnikov");
         $("#gender-radio-1").click();
-        $("#userEmail").setValue("Melnikov@mail.rг");
+        $("#userEmail").setValue("Melnikov@mail.ru");
         $("#userNumber").setValue("9607103039");
         $("#dateOfBirthInput").click();
         $(".react-datepicker__year-select").click();
@@ -87,6 +108,8 @@ public class RegistryFormTests2 extends TestBase{
         $("#state").click();
         $(byText("NCR")).click();
         $("#submit").click(ClickOptions.usingJavaScript());
-        $("#userEmail").shouldHave(cssValue("border-bottom-color","rgba(220, 53, 69, 1)"));
-    }
+
+        $("[class=modal-header]").shouldHave(text("Thanks for submitting the form"));
+                $("[class=modal-body]").shouldHave(text("NCR"));
+         }
 }
