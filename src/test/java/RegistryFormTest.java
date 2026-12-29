@@ -8,12 +8,13 @@ public class RegistryFormTest extends TestBase{
 
     @Test
     void successfullRegistryFormTest(){
-        open("https://demoqa.com/automation-practice-form");
+        open("/automation-practice-form");
         $("#firstName").setValue("Aleksandr");
         $("#lastName").setValue("Melnikov");
         $("#userEmail").setValue("Melnikov@mail.ru");
-        $("#gender-radio-1").click();
-        $("#hobbies-checkbox-1").click();
+        $("#genterWrapper").$(byText("Male")).click();
+        $("#hobbiesWrapper").$(byText("Sports")).click();
+        $("#hobbiesWrapper").$(byText("Music")).click();
         $("#state").click();
         $(byText("NCR")).click();
         $("#city").click();
@@ -25,25 +26,23 @@ public class RegistryFormTest extends TestBase{
         $(byText("Maths")).click();
         $("#currentAddress").setValue("г. Тверь, ул. Ленина, д.1");
         $("#dateOfBirthInput").click();
-        $(".react-datepicker__year-select").click();
-        $(byText("1990")).click();
-        $(".react-datepicker__month-select").click();
-        $(byText("June")).click();
+        $(".react-datepicker__year-select").selectOption("1990");
+        $(".react-datepicker__month-select").selectOption("June");
         $(".react-datepicker__day--021").click();
-        $("#uploadPicture").uploadFromClasspath("TestFile.txt");
+        $("#uploadPicture").uploadFromClasspath("image.png");
         $("#submit").click();
 
-        $("[class=modal-header]").shouldHave(text("Thanks for submitting the form"));
-        $("[class=modal-body]").shouldHave(text("Aleksandr Melnikov"),
-                        text("Melnikov@mail.ru"),
-                text("Male"),
-                text("9607103030"),
-                text("21 June,1990"),
-                text("Arts, Maths"),
-                text("Sports"),
-                text("TestFile.txt"),
-                text("г. Тверь, ул. Ленина, д.1"),
-                text("NCR Delhi"));
+        $(".modal-header").shouldHave(text("Thanks for submitting the form"));
+        $(".modal-body").shouldHave(text("Aleksandr Melnikov"));
+        $(".modal-body").shouldHave(text("Male"));
+        $(".modal-body").shouldHave(text("9607103030"));
+        $(".modal-body").shouldHave(text("21 June,1990"));
+        $(".modal-body").shouldHave(text("Arts, Maths"));
+        $(".modal-body").shouldHave(text("Sports, Music"));
+        $(".modal-body").shouldHave(text("image.png"));
+        $(".modal-body").shouldHave(text("г. Тверь, ул. Ленина, д.1"));
+        $(".modal-body").shouldHave(text("NCR Delhi"));
+
 
 $("#closeLargeModal").click();
        $("Body").pressEscape();

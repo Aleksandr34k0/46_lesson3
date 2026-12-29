@@ -11,7 +11,7 @@ public class RegistryFormTests2 extends TestBase{
     @Test
     //Тест на заполнение обязательных полей
     void registryFormRequiredFieldsOnlyTest() {
-        open("https://demoqa.com/automation-practice-form");
+        open("/automation-practice-form");
         $("#firstName").setValue("Aleksandr");
         $("#lastName").setValue("Melnikov");
         $("#userEmail").setValue("Melnikov@mail.ru");
@@ -25,7 +25,7 @@ public class RegistryFormTests2 extends TestBase{
         $(".react-datepicker__day--021").click();
         $("#submit").click(ClickOptions.usingJavaScript());
         $("[class=modal-header]").shouldHave(text("Thanks for submitting the form"));
-        $("[class=modal-body]").shouldHave(text("Aleksandr Melnikov"),
+        $(".modal-body").shouldHave(text("Aleksandr Melnikov"),
                                 text("Male"),
                 text("9607103030"),
                 text("21 June,1990"));
@@ -108,6 +108,6 @@ public class RegistryFormTests2 extends TestBase{
         $("#submit").click(ClickOptions.usingJavaScript());
 
         $("[class=modal-header]").shouldHave(text("Thanks for submitting the form"));
-                $("[class=modal-body]").shouldNotHave(text("NCR"));
+                $(".modal-body").shouldNotHave(text("NCR"));
          }
 }
